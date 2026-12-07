@@ -1,6 +1,10 @@
 # Служебное и локальное — не в репозиторий
 _*.html
 _dom*.txt
+_*.txt
+*.py
+card.docx
+logo-original.png
 shot-*.png
 requisites-print.pdf
 .browser/
