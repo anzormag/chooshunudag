@@ -1,0 +1,22 @@
+# Служебное и локальное — не в репозиторий
+_*.html
+_dom*.txt
+shot-*.png
+requisites-print.pdf
+.browser/
+
+# ОС и редакторы
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# Секреты (на всякий случай)
+.env
+.env.*
+*.pem
+*.key
+id_rsa*
+id_ed25519*

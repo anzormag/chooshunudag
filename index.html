@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Реквизиты ООО «Название организации»</title>
+<meta name="description" content="Официальные реквизиты организации: ИНН, КПП, ОГРН, юридический адрес, банковские реквизиты и контакты.">
+<meta name="robots" content="index, follow">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Реквизиты ООО «Название организации»">
+<meta property="og:description" content="ИНН, КПП, ОГРН, юридический адрес и банковские реквизиты организации.">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_US">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f5faf'/%3E%3Cpath d='M9 22V10h3.2l4.2 7.1V10H19v12h-3.1l-4.3-7.2V22z' fill='white'/%3E%3C/svg%3E">
+
+<!--
+  ─────────────────────────────────────────────────────────────────────────────
+  СТРАНИЦА РЕКВИЗИТОВ. Один файл, без внешних зависимостей, работает офлайн.
+
+  ЧТО МЕНЯТЬ:
+  1. Данные — в разметке, у каждой строки атрибут data-key (например data-key="inn").
+     Значение хранится в тексте кнопки .val и дублируется в data-copy.
+     Меняете оба — иначе копирование будет отдавать старое.
+  2. Цвета — в :root ниже (--accent, --accent-soft, --bg, --surface, --ink, --muted).
+     Тёмная тема — блок [data-theme="dark"].
+  3. Логотип — замените блок .brand-mark на:
+     <img class="brand-logo" src="data:image/svg+xml;base64,..." alt="Логотип">
+     (или на путь к файлу, если страница будет на хостинге рядом с картинкой).
+  4. SEO-мета и JSON-LD внизу — впишите реальные название, адрес, телефон.
+  ─────────────────────────────────────────────────────────────────────────────
+-->
+
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --surface: #ffffff;
+    --surface-2: #f8fafd;
+    --ink: #12202f;
+    --muted: #5b6b7c;
+    --line: #dde5ef;
+    --accent: #1f5faf;
+    --accent-ink: #ffffff;
+    --accent-soft: #e9f0f9;
+    --good: #1b7f5a;
+    --radius: 14px;
+    --shadow: 0 1px 2px rgba(16, 32, 48, .05), 0 10px 30px rgba(16, 32, 48, .07);
+    --focus: 0 0 0 3px rgba(31, 95, 175, .35);
+  }
+
+  [data-theme="dark"] {
+    --bg: #0c1826;
+    --surface: #13243a;
+    --surface-2: #172b44;
+    --ink: #eaf1f9;
+    --muted: #a3b7cd;
+    --line: #243a55;
+    --accent: #63a6ea;
+    --accent-ink: #0b1a2b;
+    --accent-soft: #1c3554;
+    --good: #4fc79a;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 12px 30px rgba(0, 0, 0, .25);
+    --focus: 0 0 0 3px rgba(99, 166, 234, .45);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-text-size-adjust: 100%;
+    transition: background-color .25s ease, color .25s ease;
+  }
+
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+
+  :focus-visible { outline: none; box-shadow: var(--focus); border-radius: 6px; }
+
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 20px 20px 56px;
+  }
+
+  /* ── Шапка ─────────────────────────────────────────────────────────────── */
+  .topbar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 6px 0 22px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    flex: 1 1 320px;
+  }
+
+  .brand-mark {
+    flex: 0 0 auto;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    display: grid;
+    place-items: center;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -.5px;
+    user-select: none;
+  }
+
+  .brand-logo {
+    flex: 0 0 auto;
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    border-radius: 12px;
+  }
+
+  .brand-text { min-width: 0; }
+
+  .brand-text strong {
+    display: block;
+    font-size: 18px;
+    line-height: 1.25;
+    letter-spacing: -.2px;
+  }
+
+  .brand-text span {
+    display: block;
+    color: var(--muted);
+    font-size: 13.5px;
+    margin-top: 2px;
+  }
+
+  .controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .btn {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: 14px;
+    line-height: 1;
+    padding: 11px 14px;
+    min-height: 42px;
+    border-radius: 11px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color .15s, border-color .15s, transform .05s;
+  }
+
+  .btn:hover { background: var(--surface-2); border-color: var(--accent); }
+  .btn:active { transform: translateY(1px); }
+
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 600;
+  }
+
+  .btn-primary:hover { filter: brightness(1.05); background: var(--accent); }
+
+  .btn-icon {
+    width: 42px;
+    padding: 0;
+    justify-content: center;
+    font-size: 17px;
+  }
+
+  .btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+
+  /* ── Заголовки блоков ──────────────────────────────────────────────────── */
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin: 30px 2px 12px;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .section-rule { flex: 1; height: 1px; background: var(--line); }
+
+  /* ── Карточки ──────────────────────────────────────────────────────────── */
+  .grid {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 8px 20px 14px;
+    break-inside: avoid;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 190px minmax(0, 1fr);
+    gap: 10px 16px;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--line);
+    align-items: baseline;
+  }
+
+  .row:last-child { border-bottom: 0; }
+
+  .k {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .v {
+    font-size: 15.5px;
+    font-weight: 500;
+    line-height: 1.45;
+    letter-spacing: .1px;
+  }
+
+  /* Копируемое значение: выглядит как текст, но является кнопкой */
+  .val {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: 500;
+    text-align: left;
+    padding: 3px 7px;
+    margin: -3px -7px;
+    border-radius: 7px;
+    cursor: pointer;
+    display: inline-block;
+    max-width: 100%;
+    transition: background-color .12s, color .12s;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .val:hover { background: var(--accent-soft); color: var(--accent); }
+
+  .val::after {
+    content: "⧉";
+    margin-left: 8px;
+    opacity: 0;
+    font-size: 12px;
+    transition: opacity .12s;
+  }
+
+  .val:hover::after, .val:focus-visible::after { opacity: .55; }
+
+  .mono { font-family: ui-monospace, SFMono-Regular, "Cascadia Mono", Consolas, monospace; font-size: 15px; }
+
+  .contacts a.link { color: var(--accent); font-weight: 500; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+
+  .copy-btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 15px;
+    line-height: 1;
+    padding: 6px 8px;
+    margin-left: 4px;
+    border-radius: 7px;
+    cursor: pointer;
+    opacity: .35;
+    transition: opacity .12s, background-color .12s, color .12s;
+    vertical-align: baseline;
+  }
+
+  .row:hover .copy-btn, .copy-btn:focus-visible { opacity: .8; }
+  .copy-btn:hover { opacity: 1; background: var(--accent-soft); color: var(--accent); }
+
+  @media (hover: none) { .copy-btn { opacity: .6; } }
+  @media print { .copy-btn { display: none; } }
+
+  /* ── Подвал ────────────────────────────────────────────────────────────── */
+  .foot {
+    margin-top: 26px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 13px;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  /* ── Уведомление о копировании ─────────────────────────────────────────── */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translate(-50%, 16px);
+    background: var(--ink);
+    color: var(--bg);
+    padding: 11px 18px;
+    border-radius: 11px;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease;
+    z-index: 10;
+    max-width: calc(100vw - 32px);
+  }
+
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  .skip {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background: var(--accent);
+    color: var(--accent-ink);
+    padding: 10px 16px;
+    border-radius: 0 0 10px 0;
+    z-index: 20;
+  }
+
+  .skip:focus { left: 0; }
+
+  /* ── Мобильные ─────────────────────────────────────────────────────────── */
+  @media (max-width: 720px) {
+    .wrap { padding: 14px 14px 48px; }
+    .row { grid-template-columns: 1fr; gap: 2px; padding: 11px 0; }
+    .k { font-size: 12.5px; text-transform: uppercase; letter-spacing: .06em; }
+    .v { font-size: 16px; }
+    .brand-text strong { font-size: 16px; }
+    .controls { width: 100%; display: flex; flex-wrap: wrap; }
+    .controls .btn-primary { flex: 1 1 100%; justify-content: center; }
+    .controls .btn-icon { flex: 0 0 auto; }
+  }
+
+  /* ── Печать: A4, один лист ─────────────────────────────────────────────── */
+  @media print {
+    @page { size: A4; margin: 15mm; }
+
+    :root {
+      --bg: #fff; --surface: #fff; --surface-2: #fff;
+      --ink: #000; --muted: #444; --line: #c9d2dd; --accent: #000;
+      --accent-ink: #fff; --accent-soft: #fff; --shadow: none;
+    }
+
+    body { background: #fff; color: #000; font-size: 11pt; }
+    .wrap { max-width: none; padding: 0; }
+    .no-print { display: none !important; }
+    .card { box-shadow: none; border: 1px solid #b9c3cf; border-radius: 0; padding: 6px 14px 8px; }
+    .grid { grid-template-columns: 1fr; gap: 10px; }
+    .row { padding: 5px 0; border-bottom: 1px solid #e2e7ee; grid-template-columns: 190px minmax(0, 1fr); }
+    .val { padding: 0; margin: 0; }
+    .v { overflow-wrap: anywhere; }
+    .val::after { content: ""; }
+    .section-head { margin: 12px 0 6px; }
+    h2 { color: #000; font-size: 9pt; }
+    .brand-mark { background: #000; color: #fff; width: 40px; height: 40px; font-size: 18px; }
+    a { color: #000; text-decoration: none; }
+    .foot { margin-top: 10px; font-size: 8.5pt; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к реквизитам</a>
+
+<div class="wrap">
+
+  <header class="topbar">
+    <div class="brand">
+      <!-- ЛОГОТИП: замените .brand-mark на <img class="brand-logo" src="..." alt="Логотип"> -->
+      <div class="brand-mark" aria-hidden="true">Н</div>
+      <div class="brand-text">
+        <strong>ООО «Название организации»</strong>
+        <span data-i18n="brand.subtitle">Реквизиты организации</span>
+      </div>
+    </div>
+
+    <div class="controls no-print">
+      <button class="btn btn-primary grow" id="copyAll" type="button">
+        <span aria-hidden="true">⧉</span>
+        <span data-i18n="nav.copyAll">Скопировать реквизиты</span>
+      </button>
+      <button class="btn" id="printBtn" type="button">
+        <span aria-hidden="true">🖨</span>
+        <span data-i18n="nav.print">Печать / PDF</span>
+      </button>
+      <button class="btn btn-icon" id="themeBtn" type="button" aria-pressed="false"
+              data-i18n-aria="nav.theme" aria-label="Переключить тему">
+        <span aria-hidden="true" id="themeIcon">☾</span>
+      </button>
+      <button class="btn btn-icon" id="langBtn" type="button" aria-pressed="false"
+              data-i18n-aria="nav.lang" aria-label="Switch to English" style="font-weight:600;font-size:13px;">
+        <span aria-hidden="true" id="langLabel">EN</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <div class="section-head">
+      <h2 data-i18n="org.title">Организация</h2>
+      <div class="section-rule" aria-hidden="true"></div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <div class="k" data-i18n="org.fullName">Полное наименование</div>
+        <div class="v">
+          <button class="val" type="button" data-key="fullName" data-copy="Общество с ограниченной ответственностью «Название организации»"
+                  data-i18n-aria-copy="org.fullName">Общество с ограниченной ответственностью «Название организации»</button>
+        </div>
+      </div>
+      <div class="row">
+        <div class="k" data-i18n="org.shortName">Сокращённое наименование</div>
+        <div class="v">
+          <button class="val" type="button" data-key="shortName" data-copy="ООО «Название организации»"
+                  data-i18n-aria-copy="org.shortName">ООО «Название организации»</button>
+        </div>
+      </div>
+      <div class="row">
+        <div class="k" data-i18n="org.inn">ИНН</div>
+        <div class="v">
+          <button class="val mono" type="button" data-key="inn" data-copy="7700000000" data-i18n-aria-copy="org.inn">7700000000</button>
+        </div>
+      </div>
+      <div class="row">
+        <div class="k" data-i18n="org.kpp">КПП</div>
+        <div class="v">
+          <button class="val mono" type="button" data-key="kpp" data-copy="770001001" data-i18n-aria-copy="org.kpp">770001001</button>
+        </div>
+      </div>
+      <div class="row">
+        <div class="k" data-i18n="org.ogrn">ОГРН</div>
+        <div class="v">
+          <button class="val mono" type="button" data-key="ogrn" data-copy="1157746000000" data-i18n-aria-copy="org.ogrn">1157746000000</button>
+        </div>
+      </div>
+      <div class="row">
+        <div class="k" data-i18n="org.address">Юридический адрес</div>
+        <div class="v">
+          <button class="val" type="button" data-key="address" data-copy="123456, г. Москва, ул. Примерная, д. 1, офис 10"
+                  data-i18n-aria-copy="org.address">123456, г. Москва, ул. Примерная, д. 1, офис 10</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <h2 data-i18n="bank.title">Банковские реквизиты</h2>
+      <div class="section-rule" aria-hidden="true"></div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <div class="k" data-i18n="bank.account">Расчётный счёт</div>
+        <div class="v">
+          <button class="val mono" type="button" data-key="account" data-copy="40702810000000000001"
+                  data-i18n-aria-copy="bank.account">40702810000000000001</button>
+        </div>
+      </div>
+      <div class="row">
+        <div class="k" data-i18n="bank.name">Банк</div>
+        <div class="v">
+          <button class="val" type="button" data-key="bankName" data-copy="АО «Банк Пример»"
+                  data-i18n-aria-copy="bank.name">АО «Банк Пример»</button>
+        </div>
+      </div>
+      <div class="row">
+        <div class="k" data-i18n="bank.bik">БИК</div>
+        <div class="v">
+          <button class="val mono" type="button" data-key="bik" data-copy="044525000"
+                  data-i18n-aria-copy="bank.bik">044525000</button>
+        </div>
+      </div>
+      <div class="row">
+        <div class="k" data-i18n="bank.corr">Корр. счёт</div>
+        <div class="v">
+          <button class="val mono" type="button" data-key="corr" data-copy="30101810000000000000"
+                  data-i18n-aria-copy="bank.corr">30101810000000000000</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <h2 data-i18n="contacts.title">Контакты</h2>
+      <div class="section-rule" aria-hidden="true"></div>
+    </div>
+
+    <div class="grid">
+      <div class="card contacts">
+        <div class="row">
+          <div class="k" data-i18n="contacts.phone">Телефон</div>
+          <div class="v">
+            <a class="link mono" href="tel:+74950000000" data-key="phone" data-copy="+7 (495) 000-00-00">+7 (495) 000-00-00</a>
+            <button class="copy-btn val" type="button" data-copy="+7 (495) 000-00-00"
+                    data-i18n-aria-copy="contacts.phone" aria-label="Скопировать телефон">⧉</button>
+          </div>
+        </div>
+        <div class="row">
+          <div class="k" data-i18n="contacts.email">Электронная почта</div>
+          <div class="v">
+            <a class="link" href="mailto:info@example.ru" data-key="email" data-copy="info@example.ru">info@example.ru</a>
+            <button class="copy-btn val" type="button" data-copy="info@example.ru"
+                    data-i18n-aria-copy="contacts.email" aria-label="Скопировать почту">⧉</button>
+          </div>
+        </div>
+        <div class="row">
+          <div class="k" data-i18n="contacts.site">Сайт</div>
+          <div class="v">
+            <a class="link" href="https://example.ru" data-key="site" data-copy="https://example.ru">example.ru</a>
+            <button class="copy-btn val" type="button" data-copy="https://example.ru"
+                    data-i18n-aria-copy="contacts.site" aria-label="Скопировать сайт">⧉</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row">
+          <div class="k" data-i18n="contacts.address">Фактический адрес</div>
+          <div class="v">
+            <button class="val" type="button" data-key="actualAddress" data-copy="123456, г. Москва, ул. Примерная, д. 1, офис 10"
+                    data-i18n-aria-copy="contacts.address">123456, г. Москва, ул. Примерная, д. 1, офис 10</button>
+          </div>
+        </div>
+        <div class="row">
+          <div class="k" data-i18n="contacts.hours">Режим работы</div>
+          <div class="v">
+            <button class="val" type="button" data-key="hours" data-copy="Пн–Пт, 9:00–18:00 (МСК)"
+                    data-i18n-aria-copy="contacts.hours">Пн–Пт, 9:00–18:00 (МСК)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <span data-i18n="footer.note">Реквизиты носят информационный характер. Сверяйте данные с уставом и договором.</span>
+    <span data-i18n="footer.updated">Обновлено: 7 декабря 2026 г.</span>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ── Словарь ───────────────────────────────────────────────────────────── */
+  var I18N = {
+    ru: {
+      "page.title": "Реквизиты ООО «Название организации»",
+      "page.description": "Официальные реквизиты организации: ИНН, КПП, ОГРН, юридический адрес, банковские реквизиты и контакты.",
+      "brand.subtitle": "Реквизиты организации",
+      "nav.copyAll": "Скопировать реквизиты",
+      "nav.print": "Печать / PDF",
+      "nav.theme": "Переключить тему",
+      "nav.lang": "Switch to English",
+      "org.title": "Организация",
+      "org.fullName": "Полное наименование",
+      "org.shortName": "Сокращённое наименование",
+      "org.inn": "ИНН",
+      "org.kpp": "КПП",
+      "org.ogrn": "ОГРН",
+      "org.address": "Юридический адрес",
+      "bank.title": "Банковские реквизиты",
+      "bank.account": "Расчётный счёт",
+      "bank.name": "Банк",
+      "bank.bik": "БИК",
+      "bank.corr": "Корр. счёт",
+      "contacts.title": "Контакты",
+      "contacts.phone": "Телефон",
+      "contacts.email": "Электронная почта",
+      "contacts.site": "Сайт",
+      "contacts.address": "Фактический адрес",
+      "contacts.hours": "Режим работы",
+      "footer.note": "Реквизиты носят информационный характер. Сверяйте данные с уставом и договором.",
+      "footer.updated": "Обновлено: 7 декабря 2026 г.",
+      "toast.copied": "Скопировано",
+      "toast.copyAll": "Все реквизиты скопированы",
+      "toast.failed": "Не удалось скопировать — выделите и скопируйте вручную",
+      "copy.aria": "Скопировать: ",
+      "print.title": "Реквизиты"
+    },
+    en: {
+      "page.title": "Company details — «Nazvanie organizatsii» LLC",
+      "page.description": "Official company details: INN, KPP, OGRN, registered address, bank details and contacts.",
+      "brand.subtitle": "Company details",
+      "nav.copyAll": "Copy all details",
+      "nav.print": "Print / PDF",
+      "nav.theme": "Toggle theme",
+      "nav.lang": "Переключить на русский",
+      "org.title": "Company",
+      "org.fullName": "Full legal name",
+      "org.shortName": "Short name",
+      "org.inn": "INN (tax ID)",
+      "org.kpp": "KPP",
+      "org.ogrn": "OGRN",
+      "org.address": "Registered address",
+      "bank.title": "Bank details",
+      "bank.account": "Account number",
+      "bank.name": "Bank",
+      "bank.bik": "BIK",
+      "bank.corr": "Correspondent account",
+      "contacts.title": "Contacts",
+      "contacts.phone": "Phone",
+      "contacts.email": "Email",
+      "contacts.site": "Website",
+      "contacts.address": "Actual address",
+      "contacts.hours": "Office hours",
+      "footer.note": "Details are provided for information only. Verify against the charter and the contract.",
+      "footer.updated": "Last updated: 7 December 2026",
+      "toast.copied": "Copied",
+      "toast.copyAll": "All details copied",
+      "toast.failed": "Copy failed — please select and copy manually",
+      "copy.aria": "Copy: ",
+      "print.title": "Company details"
+    }
+  };
+
+  var html = document.documentElement;
+  var toast = document.getElementById("toast");
+  var toastTimer = null;
+  var lang = "ru";
+
+  function t(key) {
+    return (I18N[lang] && I18N[lang][key]) || (I18N.ru[key] || key);
+  }
+
+  /* ── Уведомление ───────────────────────────────────────────────────────── */
+  function showToast(message) {
+    toast.textContent = message;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 1800);
+  }
+
+  /* ── Копирование (с запасным путём для file:// и старых браузеров) ─────── */
+  function fallbackCopy(text) {
+    var area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.top = "-1000px";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(area);
+    return ok;
+  }
+
+  function copyText(text, okMessage) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () {
+        showToast(okMessage);
+      }).catch(function () {
+        showToast(fallbackCopy(text) ? okMessage : t("toast.failed"));
+      });
+    } else {
+      showToast(fallbackCopy(text) ? okMessage : t("toast.failed"));
+    }
+  }
+
+  /* ── Значения полей и текст «скопировать всё» ──────────────────────────── */
+  function fieldValue(key) {
+    var el = document.querySelector('[data-key="' + key + '"]');
+    return el ? (el.getAttribute("data-copy") || el.textContent).trim() : "";
+  }
+
+  var COPY_ORDER = [
+    ["shortName", "org.shortName"],
+    ["fullName", "org.fullName"],
+    ["inn", "org.inn"],
+    ["kpp", "org.kpp"],
+    ["ogrn", "org.ogrn"],
+    ["address", "org.address"],
+    ["account", "bank.account"],
+    ["bankName", "bank.name"],
+    ["bik", "bank.bik"],
+    ["corr", "bank.corr"],
+    ["phone", "contacts.phone"],
+    ["email", "contacts.email"],
+    ["site", "contacts.site"],
+    ["hours", "contacts.hours"]
+  ];
+
+  function buildAllText() {
+    var head = t("print.title");
+    var name = fieldValue("fullName");
+    var lines = [head + ": " + name, ""];
+    COPY_ORDER.forEach(function (pair) {
+      var value = fieldValue(pair[0]);
+      if (value) lines.push(t(pair[1]) + ": " + value);
+    });
+    return lines.join("\n");
+  }
+
+  /* ── Язык ──────────────────────────────────────────────────────────────── */
+  function applyLang(next) {
+    lang = next;
+    html.lang = lang;
+
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n");
+      if (I18N[lang] && I18N[lang][key]) el.textContent = I18N[lang][key];
+    });
+
+    document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n-aria");
+      if (I18N[lang] && I18N[lang][key]) el.setAttribute("aria-label", I18N[lang][key]);
+    });
+
+    document.querySelectorAll("[data-i18n-aria-copy]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n-aria-copy");
+      var label = (I18N[lang] && I18N[lang][key]) || key;
+      el.setAttribute("aria-label", t("copy.aria") + label.toLowerCase());
+    });
+
+    document.title = t("page.title");
+    var desc = document.querySelector('meta[name="description"]');
+    if (desc) desc.setAttribute("content", t("page.description"));
+
+    var langBtn = document.getElementById("langBtn");
+    var langLabel = document.getElementById("langLabel");
+    if (lang === "ru") {
+      langLabel.textContent = "EN";
+      langBtn.setAttribute("aria-pressed", "false");
+    } else {
+      langLabel.textContent = "RU";
+      langBtn.setAttribute("aria-pressed", "true");
+    }
+
+    try { localStorage.setItem("req-lang", lang); } catch (e) {}
+  }
+
+  /* ── Тема ──────────────────────────────────────────────────────────────── */
+  function applyTheme(theme, persist) {
+    html.setAttribute("data-theme", theme);
+    var btn = document.getElementById("themeBtn");
+    var icon = document.getElementById("themeIcon");
+    var isDark = theme === "dark";
+    btn.setAttribute("aria-pressed", isDark ? "true" : "false");
+    icon.textContent = isDark ? "☀" : "☾";
+    if (persist) {
+      try { localStorage.setItem("req-theme", theme); } catch (e) {}
+    }
+  }
+
+  /* ── Стартовые настройки: ?lang=en&theme=dark → localStorage → система ─── */
+  function init() {
+    var params = new URLSearchParams(window.location.search);
+    var savedLang = null;
+    var savedTheme = null;
+    try {
+      savedLang = localStorage.getItem("req-lang");
+      savedTheme = localStorage.getItem("req-theme");
+    } catch (e) {}
+
+    var startLang = params.get("lang") || savedLang || "ru";
+    if (startLang !== "ru" && startLang !== "en") startLang = "ru";
+    applyLang(startLang);
+
+    var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var startTheme = params.get("theme") || savedTheme || (prefersDark ? "dark" : "light");
+    if (startTheme !== "dark" && startTheme !== "light") startTheme = "light";
+    applyTheme(startTheme, false);
+
+    /* Кнопки */
+    document.getElementById("themeBtn").addEventListener("click", function () {
+      applyTheme(html.getAttribute("data-theme") === "dark" ? "light" : "dark", true);
+    });
+
+    document.getElementById("langBtn").addEventListener("click", function () {
+      applyLang(lang === "ru" ? "en" : "ru");
+    });
+
+    document.getElementById("printBtn").addEventListener("click", function () {
+      window.print();
+    });
+
+    document.getElementById("copyAll").addEventListener("click", function () {
+      copyText(buildAllText(), t("toast.copyAll"));
+    });
+
+    /* Копирование одного поля: клик мышью и Enter/Space на кнопке */
+    document.querySelectorAll(".val").forEach(function (el) {
+      var value = el.getAttribute("data-copy") || el.textContent.trim();
+      el.setAttribute("title", t("copy.aria") + value);
+
+      el.addEventListener("click", function (event) {
+        /* Ссылки (tel:, mailto:) при копировании не должны открываться */
+        if (el.tagName === "A") event.preventDefault();
+        copyText(el.getAttribute("data-copy") || el.textContent.trim(), t("toast.copied") + ": " + el.textContent.trim());
+      });
+
+      el.addEventListener("keydown", function (event) {
+        if (el.tagName === "A" && (event.key === "Enter" || event.key === " ")) {
+          event.preventDefault();
+          copyText(el.getAttribute("data-copy") || el.textContent.trim(), t("toast.copied"));
+        }
+      });
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "ООО «Название организации»",
+  "legalName": "Общество с ограниченной ответственностью «Название организации»",
+  "taxID": "7700000000",
+  "vatID": "7700000000",
+  "address": {
+    "@type": "PostalAddress",
+    "postalCode": "123456",
+    "addressLocality": "Москва",
+    "streetAddress": "ул. Примерная, д. 1, офис 10",
+    "addressCountry": "RU"
+  },
+  "telephone": "+7 (495) 000-00-00",
+  "email": "info@example.ru",
+  "url": "https://example.ru"
+}
+</script>
+</body>
+</html>
