@@ -129,9 +129,11 @@
 
   .brand-text { min-width: 0; }
 
-  .brand-text strong {
+  .brand-text h1 {
+    margin: 0;
     display: block;
     font-size: 18px;
+    font-weight: 700;
     line-height: 1.25;
     letter-spacing: -.2px;
   }
@@ -360,7 +362,7 @@
     .row { grid-template-columns: 1fr; gap: 2px; padding: 11px 0; }
     .k { font-size: 12.5px; text-transform: uppercase; letter-spacing: .06em; }
     .v { font-size: 16px; }
-    .brand-text strong { font-size: 16px; }
+    .brand-text h1 { font-size: 16px; }
     .controls { width: 100%; display: flex; flex-wrap: wrap; }
     .controls .btn-primary { flex: 1 1 100%; justify-content: center; }
     .controls .btn-icon { flex: 0 0 auto; }
@@ -407,7 +409,7 @@
       <!-- ЛОГОТИП: замените .brand-mark на <img class="brand-logo" src="..." alt="Логотип"> -->
       <div class="brand-mark" aria-hidden="true">Н</div>
       <div class="brand-text">
-        <strong>ООО «Название организации»</strong>
+        <h1>ООО «Название организации»</h1>
         <span data-i18n="brand.subtitle">Реквизиты организации</span>
       </div>
     </div>
